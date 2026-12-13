@@ -7,7 +7,6 @@ data class LoginUiState(
     val pin: String = "",
     val rememberMe: Boolean = false,
     val isContinueEnabled: Boolean = false,
-    val selectedLanguage: String = "English",
     val status: LoginStatus = LoginStatus.Idle
 )
 

@@ -41,6 +41,7 @@ android {
 }
 
 dependencies {
+    implementation("io.coil-kt:coil-compose:2.7.0")
 
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
@@ -127,14 +128,16 @@ dependencies {
     // =========================================================
 
     implementation(
-        "androidx.paging:paging-runtime:3.3.6"
+        "androidx.paging:paging-runtime:3.5.1"
     )
 
     implementation(
-        "androidx.paging:paging-compose:3.3.6"
+        "androidx.paging:paging-compose:3.5.1"
     )
 
-    implementation(libs.androidx.paging.common)
+    implementation(
+        "androidx.paging:paging-common:3.5.1"
+    )
 
 
     // =========================================================

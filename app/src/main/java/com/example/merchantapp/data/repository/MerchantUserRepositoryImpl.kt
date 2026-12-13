@@ -1,18 +1,28 @@
 package com.example.merchantapp.data.repository
 
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.map
 import com.example.merchantapp.data.local.MerchantPersonalInfoEntity
 import com.example.merchantapp.data.local.MerchantRegistrationDetailsEntity
 import com.example.merchantapp.data.local.MerchantUserDao
+import com.example.merchantapp.data.remote.api.ProductApi
+import com.example.merchantapp.data.remote.mapper.toDomain
+import com.example.merchantapp.data.remote.paging.ProductsPagingSource
 import com.example.merchantapp.domain.model.MerchantProfile
 import com.example.merchantapp.domain.model.MerchantUser
+import com.example.merchantapp.domain.model.Product
 import com.example.merchantapp.domain.repository.MerchantUserRepository
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 
 class MerchantUserRepositoryImpl @Inject constructor(
-    private val userDao: MerchantUserDao
+    private val userDao: MerchantUserDao,
+    private val api: ProductApi
 ) : MerchantUserRepository {
 
     override fun registerUser(
@@ -104,5 +114,25 @@ class MerchantUserRepositoryImpl @Inject constructor(
         nationalId: String
     ): Boolean {
         return userDao.isNationalIdRegistered(nationalId)
+    }
+    override fun getProducts(): Flow<PagingData<Product>> {
+
+        return Pager(
+            config = PagingConfig(
+                pageSize = 10,
+                initialLoadSize = 10,
+                prefetchDistance = 3,
+                enablePlaceholders = false
+            ),
+            //make request to api for every page
+            pagingSourceFactory = {
+                ProductsPagingSource(api)
+            }
+        ).flow.map { pagingData ->
+
+            pagingData.map { dto ->
+                dto.toDomain()
+            }
+        }
     }
 }

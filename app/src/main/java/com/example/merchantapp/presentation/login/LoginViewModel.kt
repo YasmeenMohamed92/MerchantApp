@@ -70,14 +70,6 @@ class LoginViewModel @Inject constructor(
                 }
             }
 
-            is LoginIntent.LanguageChanged -> {
-                _state.update {
-                    it.copy(
-                        selectedLanguage = intent.language
-                    )
-                }
-            }
-
             LoginIntent.ContinueClicked -> {
                 login()
             }

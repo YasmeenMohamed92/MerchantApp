@@ -1,6 +1,9 @@
 
 package com.example.merchantapp.presentation.login
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,6 +28,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -35,7 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.merchantapp.R
-import com.example.merchantapp.core.localization.LanguageManager
+import com.example.merchantapp.core.localization.LocaleHelper
 import com.example.merchantapp.domain.model.LoginError
 import com.example.merchantapp.ui.theme.MerchantBorder
 import com.example.merchantapp.ui.theme.MerchantSecondaryText
@@ -59,6 +63,7 @@ fun LoginScreen(
     viewModel: LoginViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->
@@ -112,14 +117,17 @@ fun LoginScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.Top
             ) {
+
                 LanguageSelector(
-                    selectedLanguage = state.selectedLanguage,
-                    onLanguageSelected = { language ->
-                        viewModel.onIntent(
-                            LoginIntent.LanguageChanged(language)
-                        )
+                    selectedLanguage = if (
+                        LocaleHelper.getSavedLanguageTag(context) == "ar"
+                    ) {
+                        stringResource(R.string.language_arabic)
+                    } else {
+                        stringResource(R.string.language_english)
                     }
                 )
+
 
                 Spacer(
                     modifier = Modifier.height(
@@ -238,11 +246,12 @@ private fun LoginError.toStringRes(): Int {
    LANGUAGE SELECTOR
    --------------------------------------------------------- */
 
+
 @Composable
 fun LanguageSelector(
-    selectedLanguage: String,
-    onLanguageSelected: (String) -> Unit
+    selectedLanguage: String
 ) {
+    val context = LocalContext.current
     var expanded by remember {
         mutableStateOf(false)
     }
@@ -258,10 +267,7 @@ fun LanguageSelector(
                 .padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "🌐",
-                style = MaterialTheme.typography.bodyMedium
-            )
+            Text("🌐")
 
             Spacer(modifier = Modifier.width(5.dp))
 
@@ -273,11 +279,7 @@ fun LanguageSelector(
 
             Spacer(modifier = Modifier.width(5.dp))
 
-            Text(
-                text = "⌄",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
+            Text("⌄")
         }
 
         DropdownMenu(
@@ -292,14 +294,11 @@ fun LanguageSelector(
             DropdownMenuItem(
                 text = {
                     Text(
-                        text = stringResource(R.string.language_english),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        text = stringResource(R.string.language_english)
                     )
                 },
                 onClick = {
-                    onLanguageSelected("English")
-                    LanguageManager.changeLanguage("en")
+                    changeAppLanguage(context, "en")
                     expanded = false
                 }
             )
@@ -307,20 +306,47 @@ fun LanguageSelector(
             DropdownMenuItem(
                 text = {
                     Text(
-                        text = stringResource(R.string.language_arabic),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        text = stringResource(R.string.language_arabic)
                     )
                 },
                 onClick = {
-                    onLanguageSelected("العربية")
-                    LanguageManager.changeLanguage("ar")
+                    changeAppLanguage(context, "ar")
                     expanded = false
                 }
             )
         }
     }
 }
+
+
+private fun changeAppLanguage(
+    context: Context,
+    languageCode: String
+) {
+    if (
+        LocaleHelper.getSavedLanguageTag(context) == languageCode
+    ) {
+        return
+    }
+
+    val saved = LocaleHelper.setLocale(context, languageCode)
+
+    if (saved) {
+        context.findActivity()?.let { activity ->
+            LocaleHelper.restartApp(activity)
+        }
+    }
+}
+
+
+private fun Context.findActivity(): Activity? {
+    return when (this) {
+        is Activity -> this
+        is ContextWrapper -> baseContext.findActivity()
+        else -> null
+    }
+}
+
 
 /* ---------------------------------------------------------
    HEADER

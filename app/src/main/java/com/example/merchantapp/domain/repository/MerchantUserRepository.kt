@@ -1,7 +1,9 @@
 package com.example.merchantapp.domain.repository
 
+import androidx.paging.PagingData
 import com.example.merchantapp.domain.model.MerchantProfile
 import com.example.merchantapp.domain.model.MerchantUser
+import com.example.merchantapp.domain.model.Product
 import kotlinx.coroutines.flow.Flow
 
 interface MerchantUserRepository {
@@ -22,4 +24,7 @@ interface MerchantUserRepository {
     suspend fun isNationalIdRegistered(
         nationalId: String
     ): Boolean
+
+    fun getProducts(): Flow<PagingData<Product>>
+
 }

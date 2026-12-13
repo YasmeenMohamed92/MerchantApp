@@ -112,4 +112,17 @@
     <string name="login_error_unable_to_login">Unable to login. Please try again.</string>
 
 
+    <string name="browse_products">Browse Products</string>
+    <string name="products_title">Products</string>
+    <string name="products_subtitle">Browse all available products</string>
+    <string name="product_back">Back</string>
+    <string name="product_refresh">Refresh</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="retry">Retry</string>
+    <string name="no_products_available">No products available</string>
+    <string name="unable_to_load_more_products">Unable to load more products</string>
+    <string name="product_rating_stock">Rating: %1$s | Stock: %2$d</string>
+    <string name="product_price">$%1$.2f</string>
+
+
 </resources>

@@ -104,5 +104,20 @@
         <string name="iban">رقم IBAN</string>
         <string name="wallet_number">رقم المحفظة</string>
 
+        <!-- Products -->
+        <string name="browse_products">تصفح المنتجات</string>
+        <string name="products_title">المنتجات</string>
+        <string name="products_subtitle">تصفح جميع المنتجات المتاحة</string>
+        <string name="product_back">رجوع</string>
+        <string name="product_refresh">تحديث</string>
+        <string name="something_went_wrong">حدث خطأ ما</string>
+        <string name="retry">إعادة المحاولة</string>
+        <string name="no_products_available">لا توجد منتجات متاحة</string>
+        <string name="unable_to_load_more_products">تعذر تحميل المزيد من المنتجات</string>
+        <string name="product_rating_stock">التقييم: %1$s | المخزون: %2$d</string>
+        <string name="product_price">$%1$.2f</string>
+
+
+
 
 </resources>

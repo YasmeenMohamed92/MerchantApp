@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +33,7 @@ import com.example.merchantapp.ui.theme.MerchantSecondaryText
 
 @Composable
 fun HomeScreen(
+    onBrowseProductsClick: () -> Unit,
     merchantId: String,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -70,6 +72,19 @@ fun HomeScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MerchantSecondaryText
             )
+
+            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Button(
+                onClick = onBrowseProductsClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(R.string.browse_products),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 

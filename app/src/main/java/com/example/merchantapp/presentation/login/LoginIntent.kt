@@ -10,9 +10,6 @@ sealed interface LoginIntent {
     data class RememberMeChanged(
         val value: Boolean
     ) : LoginIntent
-    data class LanguageChanged(
-        val language: String
-    ) : LoginIntent
     data object FaceVerificationClicked : LoginIntent
     data object ContinueClicked : LoginIntent
 
